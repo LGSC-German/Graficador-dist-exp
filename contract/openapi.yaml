@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info: { title: Distribuciones, version: 1.0.0 }
+paths:
+  /health:
+    get:
+      responses:
+        "200": { description: ok }
+  /sample:
+    get:
+      parameters:
+        - { name: n, in: query, required: true, schema: { type: integer, minimum: 1, maximum: 10000 } }
+        - { name: seed, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: muestras
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [distribution, n, samples]
+                properties:
+                  distribution: { type: string }
+                  n: { type: integer }
+                  samples: { type: array, items: { type: number } }
