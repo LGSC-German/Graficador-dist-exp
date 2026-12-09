@@ -2,6 +2,7 @@ import math
 from typing import Any
 
 
+#Jose
 class ContractError(Exception):
     """Error estructurado con el formato JSON y código HTTP del contrato."""
 
@@ -79,6 +80,30 @@ def calcular_x0_dado_a(lam: Any, a: Any, field_prob: str = "rightTailProb") -> f
 
     x0 = -math.log(prob) / tasa
     return round(x0, 4)
+
+#Julio
+def calcular_momentos(lam: Any) -> dict[str, float]:
+    """Momentos respecto al origen: m_k = k! / lambda^k."""
+    tasa = _validar_lambda(lam)
+    return {f"m{k}": round(math.factorial(k) / tasa**k, 4) for k in range(1, 5)}
+
+
+#Raul
+def generar_serie(lam: Any, x0: float, puntos: int = 200) -> list[dict[str, float]]:
+    """Serie PDF/CDF desde 0 hasta el percentil 99.9 (o 1.3*x0 si es mayor)."""
+    tasa = _validar_lambda(lam)
+    limite = max(-math.log(0.001) / tasa, x0 * 1.3)
+    serie = []
+    for i in range(puntos + 1):
+        x = limite * i / puntos
+        serie.append({
+            "x": round(x, 4),
+            "pdf": round(tasa * math.exp(-tasa * x), 4),
+            "cdf": round(1 - math.exp(-tasa * x), 4),
+        })
+    return serie
+
+#Diego
 
 
 if __name__ == "__main__":

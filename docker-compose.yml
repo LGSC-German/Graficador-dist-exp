@@ -1,0 +1,22 @@
+services:
+  exponential-service:
+    build: ./services/exponential-service
+    environment:
+      - PORT=8080
+      - LOG_LEVEL=info
+
+  gateway:
+    image: nginx:alpine
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - exponential-service
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - gateway
