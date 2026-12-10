@@ -167,3 +167,4 @@ if __name__ == "__main__":
     print("\nSerie personalizada (-1 a 4, 6 puntos):")
     for punto in serie_custom:
         print(punto)
+        
